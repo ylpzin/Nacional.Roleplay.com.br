@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nacional Roleplay — SAMP</title>
+  <meta name="description" content="Nacional Roleplay — Servidor de SAMP com experiência imersiva de roleplay. Entre agora!" />
+  <style>
+    :root{
+      --bg: #0b1020;          /* fundo profundo */
+      --bg-soft: #111733;     /* cards/nav */
+      --primary: #2ea1ff;     /* azul neon */
+      --primary-2: #75e1ff;   /* azul claro */
+      --text: #e8f2ff;        /* texto claro */
+      --muted: #9fb3cc;       /* texto secundário */
+      --accent: #00ffd9;      /* detalhe ciano */
+      --danger: #ff5d6c;      /* destaque/alerta */
+      --radius: 18px;         /* cantos */
+      --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.04);
+      --glow: 0 0 12px rgba(46,161,255,.55), 0 0 40px rgba(0,255,217,.15);
+    }
+    /* Reset base */
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;scroll-behavior:smooth}
+    body{font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji"; background:radial-gradient(1200px 700px at 20% -10%, rgba(46,161,255,.12), transparent 60%), radial-gradient(1000px 700px at 110% 10%, rgba(0,255,217,.10), transparent 60%), var(--bg); color:var(--text); line-height:1.6}
+    a{color:var(--primary);text-decoration:none}
+    img{max-width:100%;display:block}/* Navbar */
+.nav{position:sticky;top:0;z-index:50;background:rgba(17,23,51,.7);backdrop-filter: blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.container{max-width:1100px;margin:0 auto;padding:0 18px}
+.nav .row{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.8px}
+.brand-logo{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:var(--glow)}
+.brand h1{font-size:18px;margin:0}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+.nav a.btn{padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(46,161,255,.18),rgba(0,255,217,.14));border:1px solid rgba(255,255,255,.08)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:90px 0 70px;background:linear-gradient(180deg, rgba(7,10,24,.7), rgba(7,10,24,0) 60%)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+.glitch{position:relative;display:inline-block;font-size:clamp(34px,5vw,60px);font-weight:900;letter-spacing:2px;line-height:1.1}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;right:0;color:var(--primary-2);mix-blend-mode:screen;filter:blur(.5px)}
+.glitch::before{transform:translate(2px,-1px);text-shadow: -2px 0 var(--primary)}
+.glitch::after{transform:translate(-2px,1px);text-shadow: 2px 0 var(--accent)}
+@keyframes scan {0%{transform:translateY(-100%)} 100%{transform:translateY(200%)} }
+.scan{position:absolute;inset:0;background:linear-gradient(180deg, transparent, rgba(117,225,255,.07) 50%, transparent);animation:scan 6s linear infinite}
+
+.hero .lead{color:var(--muted);margin:16px 0 22px}
+
+.card{background:linear-gradient(180deg, rgba(46,161,255,.06), rgba(0,0,0,.2));border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg, rgba(46,161,255,.18), rgba(0,255,217,.14));cursor:pointer;color:var(--text)}
+.btn.secondary{background:transparent}
+.small{font-size:12px;color:var(--muted)}
+
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(46,161,255,.10);font-size:12px;color:var(--primary-2)}
+
+/* Sections */
+section{padding:72px 0}
+h2{font-size:clamp(22px,3vw,32px);margin:0 0 16px}
+p{margin:8px 0 0}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+
+.feature{padding:20px}
+.feature h3{margin:0 0 6px;font-size:18px}
+.feature p{color:var(--muted)}
+
+.ipbox{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px dashed rgba(255,255,255,.18);border-radius:14px;background:rgba(17,23,51,.6)}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery img{height:150px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.06)}
+
+/* Footer */
+footer{padding:28px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
+
+/* Mobile */
+@media (max-width: 920px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .nav ul{display:none}
+}
+
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container">
+      <div class="row">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true"></div>
+          <h1>Nacional <span style="color:var(--primary-2)">Roleplay</span></h1>
+        </div>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#entrar">Como entrar</a></li>
+          <li><a href="#regras">Regras</a></li>
+          <li><a href="#staff">Equipe</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a class="btn" href="#discord">Discord</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>  <!-- HERO -->  <header class="hero">
+    <div class="scan" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">SAMP • BR • RP</span>
+        <h2 class="glitch" data-text="NACIONAL ROLEPLAY">NACIONAL ROLEPLAY</h2>
+        <p class="lead">Servidor brasileiro de <strong>Roleplay</strong> com imersão, sistemas otimizados e administração ativa. Sinta a cidade viva, faça sua história e respeite as regras do RP.</p>
+        <div class="cta">
+          <a class="btn" href="#entrar" title="Entrar no servidor">Conectar agora</a>
+          <a class="btn secondary" href="#sobre">Saiba mais</a>
+        </div>
+        <p class="small">Prazer, Usuario.</p>
+      </div>
+     <div class="card" style="padding:16px;">
+  <img src="https://i.ibb.co/F4gMbDxK/nacional.gif" alt="Capa do Nacional Roleplay" width="400">
+</div>
+      </div>
+    </div>
+  </header>  <!-- SOBRE -->  <section id="sobre">
+    <div class="container">
+      <h2>Sobre o servidor</h2>
+      <div class="grid-3">
+        <div class="card feature">
+          <h3>Experiência Imersiva</h3>
+          <p>Economia balanceada, profissões diversas e interações pensadas para RP sério sem perder a diversão.</p>
+        </div>
+        <div class="card feature">
+          <h3>Desempenho & Otimização</h3>
+          <p>Scripts leves, textdraws limpos e foco em estabilidade para todo tipo de hardware.</p>
+        </div>
+        <div class="card feature">
+          <h3>Administração Presente</h3>
+          <p>Equipe ativa, feedback da comunidade e atualizações frequentes baseadas nas sugestões dos players.</p>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- COMO ENTRAR -->  <section id="entrar">
+    <div class="container">
+      <h2>Como entrar</h2>
+      <div class="grid-2">
+        <div class="card" style="padding:20px;">
+          <h3>IP do servidor</h3>
+          <div class="ipbox">
+            
+            <code id="ip">
+ IP: 149.56.41.54:7772</code>
+            <button class="btn" onclick="copyIP()" aria-label="Copiar IP">Copiar IP</button>
+          </div>
+          <p class="small">Abra o SA-MP, clique em <em>Favorites</em>, depois em <em>Add Server</em> e cole o IP.</p>
+        </div>
+         <div class="card" style="padding:20px;" id="discord">
+          <h3>Discord</h3>
+          <p>Junte-se à nossa comunidade para <strong>Comprar De Vip/Cash</strong> e anúncios Da Staff..</p>
+          <a class="btn" href="https://discord.gg/Pjae9XZtJ8" target="_blank" rel="noopener">Entrar no Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- REGRAS -->  <section id="regras">
+    <div class="container">
+      <h2>Regras básicas do RP</h2>
+      <div class="grid-3">
+        <div class="card feature"><h3>1) RDM/VDM</h3><p>Proibido matar/atropelar sem motivo de roleplay.</p></div>
+        <div class="card feature"><h3>2) Power Gaming</h3><p>Nada de ações impossíveis ou sem chance de reação.</p></div>
+        <div class="card feature"><h3>3) Meta Gaming</h3><p>Não use informações de fora do jogo no RP.</p></div>
+        <div class="card feature"><h3>4) Combat Log</h3><p>Proibido sair(quitar) para evitar consequências de uma ação.</p></div>
+        <div class="card feature"><h3>5) Valorização da Vida</h3><p>Sua vida é prioridade: evite riscos sem sentido.</p></div>
+        <div class="card feature"><h3>6) Voz de Prisão</h3><p>Respeite abordagens, negociações e cenários policiais.</p></div>
+        <div class="card feature"><h3>7) DM</h3><p>Matar um player Sem motivo.</p></div>
+      </div>
+      <p class="small">Regras completas no Discord. O descumprimento pode gerar punições.</p>
+    </div>
+  </section>  <!-- EQUIPE -->  <section id="staff">
+    <div class="container">
+      <h2>Equipe</h2>
+      <div class="grid-3" id="staffGrid">
+      
+        <div class="card feature"><h3>Alone</h3><p>Founder • Scripter gm e Fundador Server.</p></div>
+        <div class="card feature"><h3>Lpzin</h3><p>Owner e criador do site • Administrador Geral.</p></div>
+        <div class="card feature"><h3>biel</h3><p>Dono/Administrador Discord/suportes em geral.</p></div>
+         <div class="card feature"><h3>mily</h3><p>Dona • Resp.Suporte & Comunidade.</p></div>
+          <div class="card feature"><h3>Gh</h3><p>Dono • Resp. Gestão</p></div>
+      </div>
+    </div>
+  </section>  <!-- GALERIA -->  <section id="galeria">
+    <div class="container">
+      <h2>Galeria</h2>
+      <p>Aqui estão Fotos da Gameplay Do Nosso server.</p>
+      <div class="gallery" id="gallery">
+  
+        <img src="https://i.ibb.co/SXJD4CGK/Screenshot-20250729-225533-Five-M.png" alt="Screenshot 1" />
+        <img src="https://i.ibb.co/sdcwpS2z/Screenshot-20250729-231358-Five-M.png" alt="Screenshot 2" />
+        <img src="https://i.ibb.co/Zzb8Bjrp/Screenshot-20250729-231725-Five-M.png" alt="Screenshot 3" />
+        <img src="https://i.ibb.co/8nMGmF2T/Screenshot-20250829-182821-SA-MP.jpg" alt="Screenshot 4" />
+      </div>
+    </div>
+  </section>  <!-- RODAPÉ -->  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <p>© <span id="year"></span> Nacional Roleplay. Todos os direitos reservados.</p>
+      <p class="small">Equipe pnrp.</p>
+    </div>
+  </footer>  <script>
+    // Atualiza ano automaticamente
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Copiar IP, n esquece lp
+    function copyIP(){
+      const ipText = document.getElementById('ip').textContent.trim();
+      navigator.clipboard.writeText(ipText).then(()=>{
+        const btns = document.querySelectorAll('button');
+        const btn = Array.from(btns).find(b=>b.textContent.includes('Copiar IP'));
+        const original = btn.textContent; btn.textContent = 'Copiado!';
+        setTimeout(()=>btn.textContent=original, 1600);
+      });
+    }
+  </script></body>
+</html>
